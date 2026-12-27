@@ -1,11 +1,14 @@
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 menuButton.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(open));
+  const isOpen = nav.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
 });
 nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false');
+  nav.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Open navigation');
 }));
 document.getElementById('year').textContent = new Date().getFullYear();
 document.getElementById('enquiryForm').addEventListener('submit', event => {
@@ -19,5 +22,5 @@ document.getElementById('enquiryForm').addEventListener('submit', event => {
     `Requirement: ${data.get('service')}`,
     `Details: ${data.get('details') || 'Not provided'}`
   ].join('\n');
-  window.open(`https://wa.me/919652393004?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+  window.open(`https://wa.me/919652393004?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 });
